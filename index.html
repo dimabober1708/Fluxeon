@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Fluxeon — Privacy Policy, Terms of Use & Support</title>
+
+  <!-- Optional web font (safe fallback to system fonts if blocked) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg0:#070A18;
+      --bg1:#0B1230;
+      --card:#0F183B;
+      --stroke:rgba(255,255,255,.09);
+      --text:rgba(255,255,255,.92);
+      --muted:rgba(255,255,255,.66);
+      --muted2:rgba(255,255,255,.52);
+
+      --red:#FF3B5C;
+      --blue:#33A7FF;
+      --violet:#8C4DFF;
+
+      --shadow: 0 18px 60px rgba(0,0,0,.45);
+      --r: 18px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      color: var(--text);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Arial, sans-serif;
+      background: radial-gradient(1200px 700px at 20% 15%, rgba(140,77,255,.22), transparent 55%),
+                  radial-gradient(900px 600px at 75% 30%, rgba(51,167,255,.16), transparent 55%),
+                  radial-gradient(900px 700px at 35% 85%, rgba(255,59,92,.14), transparent 55%),
+                  linear-gradient(180deg, var(--bg1), var(--bg0));
+      overflow-x: hidden;
+    }
+
+    /* Subtle "game grid" background */
+    body:before {
+      content:"";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .16;
+      background-image:
+        linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(closest-side at 50% 30%, black 40%, transparent 100%);
+    }
+
+    /* Soft noise */
+    body:after {
+      content:"";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .10;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+      mix-blend-mode: overlay;
+    }
+
+    a { color: inherit; }
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 26px 18px 80px;
+    }
+
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 220px;
+    }
+
+    .logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      position: relative;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,255,255,.16), transparent 35%),
+        linear-gradient(135deg, rgba(255,59,92,.95), rgba(140,77,255,.75) 48%, rgba(51,167,255,.95));
+      box-shadow: 0 10px 35px rgba(140,77,255,.18), 0 10px 35px rgba(51,167,255,.12);
+      border: 1px solid rgba(255,255,255,.14);
+      overflow: hidden;
+    }
+    .logo:before {
+      content:"+";
+      position:absolute;
+      left: 10px;
+      top: 8px;
+      font-weight: 800;
+      font-size: 18px;
+      opacity:.95;
+      text-shadow: 0 0 18px rgba(255,255,255,.45);
+    }
+    .logo:after {
+      content:"−";
+      position:absolute;
+      right: 10px;
+      bottom: 6px;
+      font-weight: 800;
+      font-size: 22px;
+      opacity:.95;
+      text-shadow: 0 0 18px rgba(255,255,255,.45);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: .3px;
+    }
+    .sub {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .nav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .pill {
+      appearance: none;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(15,24,59,.55);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      transition: transform .08s ease, background .18s ease, border-color .18s ease;
+      box-shadow: 0 12px 35px rgba(0,0,0,.22);
+      text-decoration: none;
+    }
+    .pill:hover {
+      transform: translateY(-1px);
+      border-color: rgba(255,255,255,.22);
+      background: rgba(15,24,59,.78);
+    }
+    .pill.active {
+      border-color: rgba(140,77,255,.45);
+      background:
+        radial-gradient(120px 80px at 20% 30%, rgba(255,59,92,.18), transparent 55%),
+        radial-gradient(120px 80px at 75% 65%, rgba(51,167,255,.18), transparent 55%),
+        rgba(15,24,59,.9);
+    }
+
+    .hero {
+      border-radius: var(--r);
+      border: 1px solid rgba(255,255,255,.10);
+      background:
+        radial-gradient(600px 240px at 12% 20%, rgba(255,59,92,.14), transparent 62%),
+        radial-gradient(600px 240px at 80% 30%, rgba(51,167,255,.14), transparent 62%),
+        radial-gradient(800px 380px at 50% 120%, rgba(140,77,255,.16), transparent 70%),
+        rgba(15,24,59,.62);
+      box-shadow: var(--shadow);
+      padding: 18px 18px 16px;
+      margin-bottom: 16px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .badges {
+      display:flex;
+      flex-wrap:wrap;
+      gap: 10px;
+      align-items:center;
+    }
+
+    .badge {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .2px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.18);
+      color: rgba(255,255,255,.88);
+      white-space: nowrap;
+    }
+    .badge.red { border-color: rgba(255,59,92,.35); }
+    .badge.blue { border-color: rgba(51,167,255,.35); }
+    .badge.violet { border-color: rgba(140,77,255,.35); }
+
+    .note {
+      margin: 10px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .card {
+      border-radius: var(--r);
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(15,24,59,.70);
+      box-shadow: var(--shadow);
+      padding: 18px;
+    }
+
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      letter-spacing: .2px;
+    }
+
+    .meta {
+      font-size: 12px;
+      color: var(--muted2);
+      margin-top: -2px;
+      margin-bottom: 10px;
+    }
+
+    .card p, .card li {
+      font-size: 14px;
+      line-height: 1.62;
+      color: rgba(255,255,255,.86);
+    }
+
+    .card ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+    }
+
+    .callout {
+      border: 1px dashed rgba(255,255,255,.22);
+      background: rgba(0,0,0,.12);
+      border-radius: 14px;
+      padding: 12px 12px;
+      margin-top: 12px;
+      color: rgba(255,255,255,.80);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .k {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.18);
+      font-size: 12px;
+      color: rgba(255,255,255,.86);
+      margin-right: 6px;
+    }
+
+    footer {
+      margin-top: 18px;
+      text-align: center;
+      color: rgba(255,255,255,.55);
+      font-size: 12px;
+    }
+
+    .hidden { display: none; }
+
+    @media (min-width: 860px) {
+      .grid { grid-template-columns: 1fr 1fr; }
+      .card.span2 { grid-column: 1 / -1; }
+      .hero { padding: 20px 22px 18px; }
+      h1 { font-size: 22px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>Fluxeon</h1>
+          <div class="sub">Privacy Policy • Terms of Use • Support</div>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Primary navigation">
+        <a class="pill active" href="#privacy" data-target="privacy">Privacy Policy</a>
+        <a class="pill" href="#terms" data-target="terms">Terms of Use</a>
+        <a class="pill" href="#support" data-target="support">Support</a>
+      </nav>
+    </div>
+
+    <div class="hero">
+      <div class="badge-row">
+        <div class="badges">
+          <span class="badge violet">Developer: Dmytro Bobrovnyk</span>
+          <span class="badge blue">App: Fluxeon</span>
+          <span class="badge red">Contact: <a href="mailto:dimabober1708@icloud.com">dimabober1708@icloud.com</a></span>
+        </div>
+        <div class="badge">Last updated: <span id="lastUpdated">2025-12-17</span></div>
+      </div>
+      <p class="note">
+        This page is designed to match Fluxeon’s neon / dark-grid style and can be hosted as a single HTML file.
+        If your app uses ads, analytics, or accounts, keep the “may” wording or adjust the details to match your implementation.
+      </p>
+    </div>
+
+    <!-- PRIVACY -->
+    <section id="privacy" class="page">
+      <div class="grid">
+        <div class="card span2">
+          <h2>Privacy Policy</h2>
+          <div class="meta">Applies to the mobile application <b>Fluxeon</b> by <b>Dmytro Bobrovnyk</b>.</div>
+
+          <p>
+            Your privacy matters. This Privacy Policy explains what information Fluxeon collects, how it is used, and the choices you have.
+            Fluxeon is intended as an entertainment game experience.
+          </p>
+
+          <div class="callout">
+            <span class="k">Important</span>
+            If you integrate advertising SDKs, analytics, crash reporting, sign-in, or cloud saves, you should update this policy to reflect
+            exactly which services are used and what data they process.
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Information We Collect</h2>
+          <ul>
+            <li><b>Device & usage data (non-identifying)</b>: device type, OS version, language, gameplay events, and performance metrics.</li>
+            <li><b>Diagnostics</b>: crash logs and error information to improve stability.</li>
+            <li><b>Purchase information (if applicable)</b>: App Store purchase confirmation and related metadata handled by Apple (no card data is received by us).</li>
+            <li><b>Identifiers (if applicable)</b>: advertising identifier or similar device identifiers, only when required by third-party services you enable.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>How We Use Data</h2>
+          <ul>
+            <li>To operate and improve the game (balance, difficulty, performance).</li>
+            <li>To fix bugs, prevent crashes, and improve reliability.</li>
+            <li>To provide customer support and respond to requests.</li>
+            <li>If ads/analytics are enabled: to measure performance and improve user experience.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>Third-Party Services</h2>
+          <p>
+            Fluxeon may rely on third-party services such as the Apple App Store, platform services, and optional analytics or crash reporting tools.
+            These services may collect information under their own privacy policies.
+          </p>
+          <ul>
+            <li>Apple (App Store distribution, payments, and device/platform services)</li>
+            <li>Optional analytics / crash reporting services (only if you enable them)</li>
+            <li>Optional advertising networks (only if you enable ads)</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>Data Retention</h2>
+          <p>
+            We keep information only as long as necessary to operate the app, provide support, comply with legal obligations, and improve the product.
+            Diagnostic data may be retained for a limited period for debugging and quality improvements.
+          </p>
+        </div>
+
+        <div class="card">
+          <h2>Children’s Privacy</h2>
+          <p>
+            Fluxeon is not intended for children under 13 (or the minimum age required in your country).
+            We do not knowingly collect personal information from children. If you believe a child provided personal information,
+            contact us and we will take appropriate steps.
+          </p>
+        </div>
+
+        <div class="card span2">
+          <h2>Your Choices</h2>
+          <ul>
+            <li>You can uninstall the app to stop all collection.</li>
+            <li>If ads/analytics are used, you may be able to limit tracking via your device settings (availability depends on your OS and region).</li>
+            <li>For support requests, you choose what information to share with us.</li>
+          </ul>
+
+          <h2 style="margin-top:14px;">Contact</h2>
+          <p>
+            If you have questions about this Privacy Policy, contact: <a href="mailto:dimabober1708@icloud.com">dimabober1708@icloud.com</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TERMS -->
+    <section id="terms" class="page hidden">
+      <div class="grid">
+        <div class="card span2">
+          <h2>Terms of Use</h2>
+          <div class="meta">By using <b>Fluxeon</b>, you agree to these Terms.</div>
+          <p>
+            These Terms of Use (“Terms”) govern your access to and use of Fluxeon. If you do not agree to these Terms, do not use the app.
+          </p>
+          <div class="callout">
+            <span class="k">Note</span>
+            This is a general template. If your game includes subscriptions, user-generated content, accounts, leaderboards,
+            or online multiplayer, you should extend the relevant sections.
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>License</h2>
+          <p>
+            We grant you a personal, non-exclusive, non-transferable, revocable license to use Fluxeon for your own non-commercial entertainment purposes,
+            subject to these Terms and applicable laws.
+          </p>
+        </div>
+
+        <div class="card">
+          <h2>Restrictions</h2>
+          <ul>
+            <li>Do not reverse engineer, decompile, modify, or create derivative works unless permitted by law.</li>
+            <li>Do not use the app to violate laws, infringe rights, or disrupt services.</li>
+            <li>Do not attempt to bypass security, anti-cheat, or integrity protections.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>Gameplay, Scores & Progress</h2>
+          <p>
+            Gameplay elements (scores, multipliers, difficulty) may change over time to improve balance. Scores and progress are provided “as is”
+            and may be reset in cases of updates, troubleshooting, or integrity protection.
+          </p>
+        </div>
+
+        <div class="card">
+          <h2>In‑App Purchases (If Applicable)</h2>
+          <p>
+            Purchases are processed by Apple. All sales are final to the extent permitted by law. We do not store your payment card details.
+            If you experience issues with a purchase, contact Apple support and/or email us.
+          </p>
+        </div>
+
+        <div class="card">
+          <h2>Advertisements (If Applicable)</h2>
+          <p>
+            If ads are shown, they may be provided by third-party networks. Ad availability and frequency can vary by region, device, and settings.
+          </p>
+        </div>
+
+        <div class="card">
+          <h2>Disclaimer</h2>
+          <p>
+            Fluxeon is provided on an “AS IS” and “AS AVAILABLE” basis. To the maximum extent permitted by law, we disclaim all warranties,
+            express or implied, including fitness for a particular purpose and non-infringement.
+          </p>
+        </div>
+
+        <div class="card">
+          <h2>Limitation of Liability</h2>
+          <p>
+            To the maximum extent permitted by law, Dmytro Bobrovnyk will not be liable for indirect, incidental, special, consequential,
+            or punitive damages, or any loss of data, profits, or goodwill, arising from your use of Fluxeon.
+          </p>
+        </div>
+
+        <div class="card span2">
+          <h2>Termination</h2>
+          <p>
+            We may suspend or terminate access to the app if required by law, platform policies, or if you violate these Terms.
+            You may stop using the app at any time by uninstalling it.
+          </p>
+
+          <h2 style="margin-top:14px;">Changes</h2>
+          <p>
+            We may update these Terms from time to time. Continued use of Fluxeon after changes means you accept the updated Terms.
+          </p>
+
+          <h2 style="margin-top:14px;">Contact</h2>
+          <p>
+            Questions about these Terms: <a href="mailto:dimabober1708@icloud.com">dimabober1708@icloud.com</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUPPORT -->
+    <section id="support" class="page hidden">
+      <div class="grid">
+        <div class="card span2">
+          <h2>Support</h2>
+          <div class="meta">We’ll reply as soon as possible via email.</div>
+          <p>
+            Need help with Fluxeon? Check the quick fixes below, then contact us if you still need support.
+          </p>
+          <p>
+            <b>Email:</b> <a href="mailto:dimabober1708@icloud.com?subject=Fluxeon%20Support">dimabober1708@icloud.com</a><br/>
+            <b>Developer:</b> Dmytro Bobrovnyk
+          </p>
+        </div>
+
+        <div class="card">
+          <h2>Quick Fixes</h2>
+          <ul>
+            <li>Restart the app.</li>
+            <li>Update to the latest iOS version and the latest Fluxeon version.</li>
+            <li>Free up storage space if performance is slow.</li>
+            <li>If the game stutters: disable background apps and enable Low Power Mode off.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>Common Questions</h2>
+          <ul>
+            <li><b>My score reset</b> — it can happen after updates or reinstall. Contact us with details and we’ll help.</li>
+            <li><b>Purchases not restoring</b> — verify you’re using the same Apple ID; try “Restore Purchases” (if available).</li>
+            <li><b>Crashes</b> — tell us your device model and iOS version so we can reproduce the issue.</li>
+          </ul>
+        </div>
+
+        <div class="card span2">
+          <h2>When You Email Support, Include</h2>
+          <ul>
+            <li>Device model (e.g., iPhone 14 Pro) and iOS version</li>
+            <li>What you expected to happen vs. what happened</li>
+            <li>Steps to reproduce the issue (if possible)</li>
+            <li>Screenshots or screen recording (optional but helpful)</li>
+          </ul>
+
+          <div class="callout">
+            <span class="k">Tip</span>
+            Subject line suggestion: <b>“Fluxeon Support — iPhone model — short issue”</b>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> Dmytro Bobrovnyk • Fluxeon
+    </footer>
+  </div>
+
+  <script>
+    // Simple single-file navigation (tabs)
+    const pages = ["privacy","terms","support"];
+    const pills = Array.from(document.querySelectorAll(".pill"));
+    const sections = new Map(pages.map(id => [id, document.getElementById(id)]));
+
+    function setActive(id) {
+      pages.forEach(p => {
+        const el = sections.get(p);
+        if (!el) return;
+        el.classList.toggle("hidden", p !== id);
+      });
+      pills.forEach(a => a.classList.toggle("active", a.dataset.target === id));
+      history.replaceState(null, "", "#" + id);
+    }
+
+    function getHash() {
+      const h = (location.hash || "#privacy").replace("#","");
+      return pages.includes(h) ? h : "privacy";
+    }
+
+    pills.forEach(a => {
+      a.addEventListener("click", (e) => {
+        e.preventDefault();
+        setActive(a.dataset.target);
+      });
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    setActive(getHash());
+    window.addEventListener("hashchange", () => setActive(getHash()));
+  </script>
+</body>
+</html>
